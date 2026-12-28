@@ -1,2 +1,2 @@
 # Saim-ai-Studio-
-My own ai video generation
+My own ai video generator
