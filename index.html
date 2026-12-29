@@ -149,17 +149,33 @@ function setMode(mode) {
     document.getElementById("mode").innerText = mode;
 }
 
-function generate() {
-    const prompt = document.getElementById("prompt").value;
+async function generate() {
+  const prompt = document.getElementById("prompt").value;
+  const ratio = document.getElementById("ratio").value;
+  const duration = document.getElementById("duration").value;
+  const mode = document.getElementById("mode").innerText;
 
-    if (!prompt.trim()) {
-        document.getElementById("status").innerText =
-        "Please enter a video description.";
-        return;
-    }
-
+  if (!prompt.trim()) {
     document.getElementById("status").innerText =
-    "Interface ready! AI video-generation model needs to be connected.";
+      "Please enter a video description.";
+    return;
+  }
+
+  document.getElementById("status").innerText = "Connecting to backend...";
+
+  try {
+    const response = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt, ratio, duration, mode })
+    });
+
+    const data = await response.json();
+    document.getElementById("status").innerText = data.message || data.error;
+  } catch (error) {
+    document.getElementById("status").innerText =
+      "Backend connection failed.";
+  }
 }
 </script>
 
